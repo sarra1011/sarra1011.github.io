@@ -66,13 +66,11 @@ window.PROJECTS = [
   },
   {
     slug: "hydrowatch", n: 4, name: "HydroWatch / AquaSense", code: "PCD-01",
-    kind: "Capstone project (PCD)", status: "Capstone", period: "Team of three · Scrum",
+    kind: "Capstone project (PCD)", status: "Capstone", 
     tagline: "A water meter, a camera, and a number that can't lie.",
     summary: "Smart water-meter reading and anomaly detection. An ESP32-CAM photographs the meter, YOLOv8 reads the digits, and an XGBoost model flags anomalies. The six anomaly categories are calibrated to SONEDE 2023, WHO and INRGREF standards.",
     did: [
       "Owned the data side: datasets, labelling and the Kaggle training notebooks",
-      "Wrote full report chapters in LaTeX with TikZ diagrams and UML use-case and sequence diagrams",
-      "Worked in a team of three under Scrum"
     ],
     tech: ["ESP32-CAM", "YOLOv8", "XGBoost", "FastAPI", "JWT", "React", "LaTeX", "Kaggle"],
     stats: [["99.82%", "segmentation (YOLOv8n-seg)"], ["88.12%", "digit reading (YOLOv8n-det)"], ["90.38%", "anomaly detection (XGBoost)"]],
