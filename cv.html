@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Résumé · Sarra Bahlous</title>
+<meta name="description" content="Résumé of Sarra Bahlous: education, experience, projects and skills.">
+<meta name="theme-color" content="#04050d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="cv">
+<canvas id="stars"></canvas>
+<canvas id="gl"></canvas>
+<header class="nav">
+  <a class="brand" href="index.html"><i></i><span>SARRA&nbsp;BAHLOUS</span></a>
+  <nav class="navlinks">
+    <a href="index.html" data-nav="home">Voyage</a>
+    <a href="projects.html" data-nav="projects">Projects</a>
+    <a href="about.html" data-nav="about">Journey</a>
+    <a href="cv.html" data-nav="cv">Résumé</a>
+    <a href="contact.html" data-nav="contact">Contact</a>
+  </nav>
+  <button class="burger" aria-label="Menu">☰</button>
+</header>
+<main>
+  <div class="page cv">
+    <div class="cv-pname">Sarra Bahlous</div>
+    <div class="kicker rv">Mission log</div>
+    <h1 class="rv grad" style="--d:.1s">Résumé.</h1>
+    <p class="lead rv" id="cv-head" style="--d:.2s"></p>
+    <div class="cv-actions rv" style="--d:.3s">
+      <a class="btn" id="cv-dl" href="assets/Sarra_Bahlous_CV.pdf" download>Download PDF <span>↓</span></a>
+      <a class="btn ghost" id="cv-li" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" id="cv-gh" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" id="cv-mail">Email</a>
+    </div>
+    <div class="cv-looking rv" id="cv-looking" style="--d:.35s"></div>
+
+    <div class="cv-grid">
+      <section class="cv-sec rv" id="cv-profile"><h2><i>01</i>Profile</h2><p></p></section>
+      <section class="cv-sec rv" id="cv-edu"><h2><i>02</i>Education</h2></section>
+      <section class="cv-sec rv" id="cv-exp"><h2><i>03</i>Experience</h2></section>
+      <section class="cv-sec rv" id="cv-proj"><h2><i>04</i>Projects</h2></section>
+      <section class="cv-sec rv" id="cv-skills"><h2><i>05</i>Skills</h2></section>
+      <section class="cv-sec rv" id="cv-lang"><h2><i>06</i>Languages</h2></section>
+      <section class="cv-sec rv print-only" id="cv-act"><h2><i>07</i>Activities</h2></section>
+    </div>
+    <p class="cv-print dim" data-noprint>Tip: the PDF is the same content in a clean print layout.</p>
+  </div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/stars.js"></script>
+<script src="js/planets.js"></script>
+<script src="js/common.js"></script>
+<script>
+(function(){
+  var cv=window.CV, c=SITE.contact, $=function(s){return document.querySelector(s)};
+  function el(t,cls,html){var e=document.createElement(t);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  $('#cv-head').textContent=cv.headline;
+  $('#cv-looking').innerHTML='<span class="dot"></span>'+esc(cv.looking);
+  [['cv-li',c.linkedin],['cv-gh',c.github]].forEach(function(p){var a=$('#'+p[0]);if(p[1])a.href=p[1];else a.remove()});
+  var m=$('#cv-mail'); if(c.email)m.href='mailto:'+c.email; else m.remove();
+  $('#cv-profile p').textContent=cv.profile;
+
+  function item(it){
+    var d=el('article','cv-item');
+    var head=el('div','cv-ih');
+    var t=el('div','cv-it','<b>'+esc(it.what)+'</b>'+(it.where?'<span>'+esc(it.where)+'</span>':''));
+    head.append(t, el('div','cv-when',esc(it.when||'')));
+    d.append(head);
+    if(it.sub) d.append(el('p','cv-sub',esc(it.sub)));
+    if(it.text) d.append(el('p','cv-text',esc(it.text)));
+    if(it.bullets&&it.bullets.length){var ul=el('ul');it.bullets.forEach(function(b){ul.append(el('li',null,esc(b)))});d.append(ul)}
+    if(it.slug){var side=(window.SIDE||[]).some(function(x){return x.slug===it.slug});var a=el('a','cv-link',(side?'Open the demo':'See it as a planet')+' <span>→</span>');a.href='project.html?p='+it.slug;a.setAttribute('data-noprint','');d.append(a)}
+    return d;
+  }
+  cv.education.forEach(function(i){$('#cv-edu').append(item(i))});
+  cv.experience.forEach(function(i){$('#cv-exp').append(item(i))});
+  cv.projects.forEach(function(i){$('#cv-proj').append(item(i))});
+  cv.skills.forEach(function(g){
+    var row=el('div','cv-skill');row.append(el('b',null,esc(g[0])));
+    var w=el('div','chips');g[1].forEach(function(s){w.append(el('span','chip',esc(s)))});row.append(w);$('#cv-skills').append(row)});
+  var lw=el('div','chips');cv.languages.forEach(function(l){lw.append(el('span','chip',esc(l[0])+' <em>'+esc(l[1])+'</em>'))});$('#cv-lang').append(lw);
+  var ul=el('ul');cv.activities.forEach(function(a){ul.append(el('li',null,esc(a)))});$('#cv-act').append(ul);
+  var pc=[c.email,c.linkedin&&c.linkedin.replace('https://www.',''),c.github&&c.github.replace('https://','')].filter(Boolean);
+  document.querySelector('.cv-pname').setAttribute('data-contact',pc.join('  ·  '));
+  if(window.observeReveal)observeReveal(document.querySelector('.cv'));
+})();
+</script>
+</body>
+</html>

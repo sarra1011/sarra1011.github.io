@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Projects · Sarra Bahlous</title>
+<meta name="description" content="Every project by Sarra Bahlous as a planet: AI, IoT, security and research, each with a live demo.">
+<meta name="theme-color" content="#04050d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="projects">
+<canvas id="stars"></canvas>
+<canvas id="gl"></canvas>
+<header class="nav">
+  <a class="brand" href="index.html"><i></i><span>SARRA&nbsp;BAHLOUS</span></a>
+  <nav class="navlinks">
+    <a href="index.html" data-nav="home">Voyage</a>
+    <a href="projects.html" data-nav="projects">Projects</a>
+    <a href="about.html" data-nav="about">Journey</a>
+    <a href="cv.html" data-nav="cv">Résumé</a>
+    <a href="contact.html" data-nav="contact">Contact</a>
+  </nav>
+  <button class="burger" aria-label="Menu">☰</button>
+</header>
+<main>
+  <div class="page">
+    <div class="kicker rv">Star map · 8 worlds charted</div>
+    <h1 class="rv grad" style="--d:.1s">Every planet, one map.</h1>
+    <p class="lead rv" style="--d:.2s">Research, an internship and personal missions. Pick a world and land on it: each one opens with a live input and output you can play with.</p>
+    <div class="filters rv" id="filters" style="--d:.3s"></div>
+    <div class="grid" id="grid"></div>
+    <section class="side" id="side">
+      <div class="kicker rv">Side orbits</div>
+      <h2 class="rv">Smaller missions, same curiosity.</h2>
+      <div class="side-grid" id="side-grid"></div>
+    </section>
+  </div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/stars.js"></script>
+<script src="js/planets.js"></script>
+<script src="js/common.js"></script>
+<script src="js/projects.js"></script>
+</body>
+</html>

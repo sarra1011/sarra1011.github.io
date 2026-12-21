@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Journey · Sarra Bahlous</title>
+<meta name="description" content="From prépa to engineering school: the path behind the projects.">
+<meta name="theme-color" content="#04050d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="about">
+<canvas id="stars"></canvas>
+<canvas id="gl"></canvas>
+<header class="nav">
+  <a class="brand" href="index.html"><i></i><span>SARRA&nbsp;BAHLOUS</span></a>
+  <nav class="navlinks">
+    <a href="index.html" data-nav="home">Voyage</a>
+    <a href="projects.html" data-nav="projects">Projects</a>
+    <a href="about.html" data-nav="about">Journey</a>
+    <a href="cv.html" data-nav="cv">Résumé</a>
+    <a href="contact.html" data-nav="contact">Contact</a>
+  </nav>
+  <button class="burger" aria-label="Menu">☰</button>
+</header>
+<main>
+  <div class="page">
+    <div class="kicker rv">Flight log · 2022 → now</div>
+    <h1 class="rv grad" style="--d:.1s">How I got here.</h1>
+    <p class="lead rv" style="--d:.2s">I am a computer science engineering student at ENSI (University of Manouba, Tunisia), specializing in IoT, and I keep drifting toward one question: how do you make a machine understand a messy signal, whether it is sound in a pipe, light from a star or a voice on a phone line?</p>
+
+    <div class="tl" id="tl"></div>
+
+    <div class="sec" style="padding-left:0;padding-right:0">
+      <h2 class="rv"><small>Instruments</small>My toolkit</h2>
+      <div class="chips rv" id="tools"></div>
+    </div>
+
+    <div class="sec" style="padding-left:0;padding-right:0">
+      <h2 class="rv"><small>The asteroid belt</small>Coursework that shaped me</h2>
+      <p class="dim rv" style="max-width:640px">Not every body in the system is a planet. These labs and studies are the rock and ice I learned to build with.</p>
+      <div class="belt rv" id="belt"></div>
+    </div>
+
+    <div class="panel rv" style="max-width:none;margin-top:60px;text-align:center;padding:60px 28px">
+      <div class="kicker" style="justify-content:center">Next destination</div>
+      <h2 style="font-size:clamp(30px,4.4vw,60px);margin:16px 0" class="grad">An internship.</h2>
+      <p class="dim" style="max-width:620px;margin:0 auto 28px">I am looking for an internship. If you have a hard problem and room for someone curious, let us talk.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="contact.html">Let's talk →</a><a class="btn ghost" href="cv.html">Read my résumé</a></div>
+    </div>
+  </div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/stars.js"></script>
+<script src="js/planets.js"></script>
+<script src="js/common.js"></script>
+<script>
+(function(){
+  function h(t,a){var e=document.createElement(t);for(var k in a||{}){if(k==='class')e.className=a[k];else e.setAttribute(k,a[k])}for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c!=null)e.append(c.nodeType?c:document.createTextNode(c))}return e}
+  var tl=document.getElementById('tl');
+  JOURNEY.forEach(function(j,i){
+    var ev=h('div',{class:'ev rv',style:'--d:'+(i%3)*0.06+'s'},h('div',{class:'g'},j.glyph),h('div',{class:'when'},j.when),h('h3',null,j.title),h('p',null,j.text));
+    if(j.slug)ev.append(h('a',{class:'go',href:'project.html?p='+j.slug},'VISIT THIS PLANET →'));
+    tl.append(ev);
+  });
+  var tools=["Python","C","PyTorch","scikit-learn","XGBoost","LightGBM","YOLOv8","Qiskit","FastAPI","React","Flower (FL)","Pipecat","Whisper","Docker","Wazuh","Linux","Git &amp; GitHub Actions","LaTeX","Kaggle","Node-RED"];
+  var t=document.getElementById('tools');tools.forEach(function(x){var s=h('span',{class:'chip'});s.innerHTML=x;t.append(s)});
+  var b=document.getElementById('belt');COURSEWORK.forEach(function(x){b.append(h('span',{class:'chip'},x))});
+  observeReveal(document);
+})();
+</script>
+</body>
+</html>

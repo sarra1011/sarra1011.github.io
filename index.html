@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sarra Bahlous · A universe of projects</title>
+<meta name="description" content="Portfolio of Sarra Bahlous, computer science engineering student at ENSI. Fly through a universe where every project is a planet with a live demo.">
+<meta name="theme-color" content="#04050d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+<canvas id="stars"></canvas>
+<canvas id="gl"></canvas>
+
+<header class="nav">
+  <a class="brand" href="index.html"><i></i><span>SARRA&nbsp;BAHLOUS</span></a>
+  <nav class="navlinks" id="navlinks">
+    <a href="index.html" data-nav="home">Voyage</a>
+    <a href="projects.html" data-nav="projects">Projects</a>
+    <a href="about.html" data-nav="about">Journey</a>
+    <a href="cv.html" data-nav="cv">Résumé</a>
+    <a href="contact.html" data-nav="contact">Contact</a>
+  </nav>
+  <button class="burger" aria-label="Menu">☰</button>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="slot-sun" id="sun"></div>
+    <div class="kicker rv in" style="--d:.1s">Computer science engineering · ENSI · AI &amp; IoT</div>
+    <h1 id="name" aria-label="Sarra Bahlous"></h1>
+    <p class="tag rv in" style="--d:1.2s">I build machines that <em>notice</em> what the rest of us miss.</p>
+    <div class="scroll rv in" style="--d:1.8s"><i></i>Scroll to leave orbit</div>
+  </section>
+  <div id="voyage"></div>
+</main>
+
+<div class="hud" id="hud">
+  <div>Distance from Earth<b id="hud-d">0.00 ly</b></div>
+  <div>Planets visited<b id="hud-p">0 / 8</b></div>
+</div>
+<nav class="dots" id="dots" aria-label="Planets"></nav>
+
+<script src="js/data.js"></script>
+<script src="js/stars.js"></script>
+<script src="js/planets.js"></script>
+<script src="js/common.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

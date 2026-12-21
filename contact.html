@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Contact · Sarra Bahlous</title>
+<meta name="description" content="Open a channel with Sarra Bahlous.">
+<meta name="theme-color" content="#04050d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact">
+<canvas id="stars"></canvas>
+<canvas id="gl"></canvas>
+<header class="nav">
+  <a class="brand" href="index.html"><i></i><span>SARRA&nbsp;BAHLOUS</span></a>
+  <nav class="navlinks">
+    <a href="index.html" data-nav="home">Voyage</a>
+    <a href="projects.html" data-nav="projects">Projects</a>
+    <a href="about.html" data-nav="about">Journey</a>
+    <a href="cv.html" data-nav="cv">Résumé</a>
+    <a href="contact.html" data-nav="contact">Contact</a>
+  </nav>
+  <button class="burger" aria-label="Menu">☰</button>
+</header>
+<main>
+  <div class="page" style="display:grid;grid-template-columns:1.1fr .9fr;gap:4vw;align-items:center;min-height:100vh">
+    <div>
+      <div class="kicker rv">Open channel</div>
+      <h1 class="rv grad" style="--d:.1s">Send a signal.</h1>
+      <p class="lead rv" style="--d:.2s">Whether it is an internship, a research collaboration or just a good problem about sensors, signals or voices, I would love to hear it.</p>
+      <div class="contact rv" id="links" style="--d:.3s"></div>
+      <p class="dim rv" style="margin-top:34px;font-family:var(--serif);font-style:italic;font-size:22px;--d:.4s">"The next planet has no name yet."</p>
+    </div>
+    <div style="display:flex;justify-content:center"><div class="pslot rv" id="beacon" style="--d:.2s;--d:clamp(240px,34vw,470px)"></div></div>
+  </div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/stars.js"></script>
+<script src="js/planets.js"></script>
+<script src="js/common.js"></script>
+<script>
+(function(){
+  var c=SITE.contact, box=document.getElementById('links');
+  function add(label,sub,href){var a=document.createElement('a');a.className='btn';a.href=href;if(!/^(mailto:|cv\.html)/.test(href)){a.target='_blank';a.rel='noopener'}a.innerHTML='<span>'+label+'<small style="display:block;font-size:13px;color:var(--dim);font-weight:400">'+sub+'</small></span><span>→</span>';box.append(a)}
+  if(c.email)add('Email',c.email,'mailto:'+c.email);
+  if(c.linkedin)add('LinkedIn','Professional profile',c.linkedin);
+  add('Résumé','Education, experience and skills','cv.html');
+  if(c.github)add('GitHub','Code and repositories',c.github);
+  if(c.kaggle)add('Kaggle','Notebooks and models',c.kaggle);
+  if(window.Planets&&Planets.ok){Planets.add(document.getElementById('beacon'),{type:5,c1:'#6ee7ff',c2:'#23446d',c3:'#0a1530',atm:'#4aa8ff',tilt:.3,spin:.22,seed:1.1,ring:true,rc1:'#6ee7ff',rc2:'#8f7bff'});}
+})();
+</script>
+</body>
+</html>
