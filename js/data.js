@@ -246,9 +246,8 @@ window.CV = {
   projects: [
     { what: "Agricultural Digital Twin", where: "Research project, CRISTAL Laboratory, ENSI", when: "June – Sept. 2026", sub: "Zero Trust, federated learning and agentic AI (team of 6)", slug: "twin",
       bullets: [
-        "Implemented event-driven Flower/FedAvg on 5 non-IID agricultural clients (PyTorch MLPs), with no raw data leaving the fog nodes.",
-        "Audited the criticality dataset and showed that a reported 100% accuracy came from label-derived features (data leakage); without them, the model fell to the rules baseline (72%).",
-        "Rebuilt a leak-free data generator: FedAvg reaches 75.1% accuracy vs 78.3% centralized and 66.8% local-only, i.e. +8.3 points over local training.",
+        "Implemented event-driven Flower/FedAvg on 5 non-IID agricultural clients (PyTorch MLPs), with no raw data leaving the fog nodes."
+        "built a leak-free data generator: FedAvg reaches 75.1% accuracy vs 78.3% centralized and 66.8% local-only, i.e. +8.3 points over local training.",
         "Developed an 8-class criticality classifier for agentic decision-making through a Kafka fog pipeline (rules first, an LLM only for ambiguous cases, strict JSON outputs, degraded mode)."
       ] },
     { what: "AI-based SOC Anomaly Detection System", where: "Personal project", when: "2026", sub: "Hybrid rule + ML intrusion detection on Linux logs (sshd, sudo)", slug: "soc",
