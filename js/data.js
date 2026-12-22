@@ -66,11 +66,11 @@ window.PROJECTS = [
   },
   {
     slug: "hydrowatch", n: 4, name: "HydroWatch / AquaSense", code: "PCD-01",
-    kind: "Capstone project (PCD)", status: "Capstone", 
+    kind: "Capstone project (PCD)", status: "Capstone", period: "Team of three · Scrum",
     tagline: "A water meter, a camera, and a number that can't lie.",
     summary: "Smart water-meter reading and anomaly detection. An ESP32-CAM photographs the meter, YOLOv8 reads the digits, and an XGBoost model flags anomalies. The six anomaly categories are calibrated to SONEDE 2023, WHO and INRGREF standards.",
     did: [
-      "Owned the data side: datasets, labelling and the Kaggle training notebooks",
+      "Owned the data side: datasets, labelling and the Kaggle training notebooks"
     ],
     tech: ["ESP32-CAM", "YOLOv8", "XGBoost", "FastAPI", "JWT", "React", "LaTeX", "Kaggle"],
     stats: [["99.82%", "segmentation (YOLOv8n-seg)"], ["88.12%", "digit reading (YOLOv8n-det)"], ["90.38%", "anomaly detection (XGBoost)"]],
@@ -226,7 +226,7 @@ window.CV = {
   languages: [["Arabic", "native"], ["French", "fluent"], ["English", "fluent"], ["German", "basic"]],
   education: [
     { what: "Engineering degree in Computer Science, IoT specialization", where: "National School of Computer Science (ENSI), University of Manouba", when: "2024 – 2027",
-      text: "Relevant courses: deep learning,IoT security, distributed systems (RPC, gRPC), cloud computing and virtualization, cellular networks, real-time systems, parallel programming, soft computing." },
+      text: "Relevant courses: machine learning, probability and statistics, stochastic processes, image processing, IoT security, distributed systems (RPC, gRPC), cloud computing and virtualization, cellular networks, real-time systems, parallel programming, soft computing." },
     { what: "Mathematics–Physics (MP) preparatory classes", where: "Preparatory Institute for Engineering Studies of Kairouan (IPEIK)", when: "2022 – 2024", text: "Admitted to ENSI by national competitive exam." }
   ],
   experience: [
@@ -246,8 +246,9 @@ window.CV = {
   projects: [
     { what: "Agricultural Digital Twin", where: "Research project, CRISTAL Laboratory, ENSI", when: "June – Sept. 2026", sub: "Zero Trust, federated learning and agentic AI (team of 6)", slug: "twin",
       bullets: [
-        "Implemented event-driven Flower/FedAvg on 5 non-IID agricultural clients (PyTorch MLPs), with no raw data leaving the fog nodes."
-        "built a leak-free data generator: FedAvg reaches 75.1% accuracy vs 78.3% centralized and 66.8% local-only, i.e. +8.3 points over local training.",
+        "Implemented event-driven Flower/FedAvg on 5 non-IID agricultural clients (PyTorch MLPs), with no raw data leaving the fog nodes.",
+        "Audited the criticality dataset and showed that a reported 100% accuracy came from label-derived features (data leakage); without them, the model fell to the rules baseline (72%).",
+        "Rebuilt a leak-free data generator: FedAvg reaches 75.1% accuracy vs 78.3% centralized and 66.8% local-only, i.e. +8.3 points over local training.",
         "Developed an 8-class criticality classifier for agentic decision-making through a Kafka fog pipeline (rules first, an LLM only for ambiguous cases, strict JSON outputs, degraded mode)."
       ] },
     { what: "AI-based SOC Anomaly Detection System", where: "Personal project", when: "2026", sub: "Hybrid rule + ML intrusion detection on Linux logs (sshd, sudo)", slug: "soc",
