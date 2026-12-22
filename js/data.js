@@ -226,7 +226,7 @@ window.CV = {
   languages: [["Arabic", "native"], ["French", "fluent"], ["English", "fluent"], ["German", "basic"]],
   education: [
     { what: "Engineering degree in Computer Science, IoT specialization", where: "National School of Computer Science (ENSI), University of Manouba", when: "2024 – 2027",
-      text: "Relevant courses: machine learning, probability and statistics, stochastic processes, image processing, IoT security, distributed systems (RPC, gRPC), cloud computing and virtualization, cellular networks, real-time systems, parallel programming, soft computing." },
+      text: "Relevant courses: deep learning,IoT security, distributed systems (RPC, gRPC), cloud computing and virtualization, cellular networks, real-time systems, parallel programming, soft computing." },
     { what: "Mathematics–Physics (MP) preparatory classes", where: "Preparatory Institute for Engineering Studies of Kairouan (IPEIK)", when: "2022 – 2024", text: "Admitted to ENSI by national competitive exam." }
   ],
   experience: [
